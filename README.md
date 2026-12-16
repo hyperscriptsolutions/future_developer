@@ -68,13 +68,13 @@ All legacy WordPress URLs (`/about-us-2/`, `/our-vision/`, `/our-mission/`, `/di
 
 ## How to Replace Images & Optimize Assets
 
-### Placeholder Image Inventory
-The 5 hero slide photos are currently **AI-generated photorealistic placeholders** (anonymous students/cadets, no real faces/logos) because the existing WordPress banners had baked-in promotional text and blue branding:
-- `[PLACEHOLDER - Generated]` `assets/generated/hero-1-jee-neet.jpg` → Slide 1 (IIT-JEE & NEET)
-- `[PLACEHOLDER - Generated]` `assets/generated/hero-2-neet-bio.jpg` → Slide 2 (NEET Biology/Medical)
-- `[PLACEHOLDER - Generated]` `assets/generated/hero-3-sainik-rimc.jpg` → Slide 3 (Sainik School & RIMC)
-- `[PLACEHOLDER - Generated]` `assets/generated/hero-4-nda-defence.jpg` → Slide 4 (NDA Defence)
-- `[PLACEHOLDER - Generated]` `assets/generated/hero-5-super30.jpg` → Slide 5 (Super-30)
+### Hero & Gallery Image Inventory
+- `[SUPPLIED]` `assets/photos-original/hero-journey-banner.jpg` → Slide 1 (School-to-Officer Hero Banner)
+- `[PLACEHOLDER - Generated]` `assets/generated/hero-1-jee-neet.jpg` → Slide 2 (IIT-JEE & NEET)
+- `[PLACEHOLDER - Generated]` `assets/generated/hero-2-neet-bio.jpg` → Slide 3 (NEET Biology/Medical)
+- `[PLACEHOLDER - Generated]` `assets/generated/hero-3-sainik-rimc.jpg` → Slide 4 (Sainik School & RIMC)
+- `[PLACEHOLDER - Generated]` `assets/generated/hero-4-nda-defence.jpg` → Slide 5 (NDA Defence)
+- `[PLACEHOLDER - Generated]` `assets/generated/hero-5-super30.jpg` → Slide 6 (Super-30)
 
 The **RTSE Result Ceremony 2019** photos (`assets/photos-original/r1.jpg`–`r7.jpg`) are **authentic real photographs** downloaded from `futuredeveloper.co.in`.
 

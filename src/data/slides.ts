@@ -14,6 +14,20 @@ export interface HeroSlide {
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
+    id: 'slide-school-to-officer',
+    tabLabel: 'School to Officer',
+    eyebrow: 'Foundation · SSB · NDA',
+    headline: 'From Classroom Foundations to Officer Leadership',
+    description:
+      'Complete academic and defence preparation at Future Developer, Rohtak — guiding students from school foundations to Sainik School, RIMC and NDA.',
+    chips: ['Foundation & Board', 'Sainik & RIMC', 'NDA + SSB'],
+    primaryCta: { label: 'Apply for Admission', href: '/admission/' },
+    secondaryCta: { label: 'Explore NDA Course', href: '/courses/nda/' },
+    imageBase: 'hero-journey-banner',
+    alt: 'Student journey from classroom studies to obstacle training and officer cadet parade at Future Developer, Rohtak',
+    isPlaceholderImage: false,
+  },
+  {
     id: 'slide-jee-neet',
     tabLabel: 'IIT-JEE & NEET',
     eyebrow: 'Rohtak’s Competition Wing',

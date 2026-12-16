@@ -29,8 +29,8 @@ async function writeUnderLimit(pipelineFactory, format, outPath) {
   return 0;
 }
 
-async function processHeroSlide(filename, baseName) {
-  const inputPath = path.join(GENERATED_DIR, filename);
+async function processHeroSlide(baseDir, filename, baseName, position = 'right') {
+  const inputPath = path.join(baseDir, filename);
   const widths = [640, 1280, 1920];
   const results = [];
 
@@ -42,7 +42,7 @@ async function processHeroSlide(filename, baseName) {
       const size = await writeUnderLimit(
         () =>
           sharp(inputPath)
-            .resize(w, h, { fit: 'cover', position: 'right' }),
+            .resize(w, h, { fit: 'cover', position }),
         fmt,
         outPath
       );
@@ -102,16 +102,17 @@ async function main() {
   await ensureDir(OUT_GALLERY);
 
   const heroMap = [
-    ['hero-1-jee-neet.jpg', 'hero-1-jee-neet'],
-    ['hero-2-neet-bio.jpg', 'hero-2-neet-bio'],
-    ['hero-3-sainik-rimc.jpg', 'hero-3-sainik-rimc'],
-    ['hero-4-nda-defence.jpg', 'hero-4-nda-defence'],
-    ['hero-5-super30.jpg', 'hero-5-super30'],
+    [ORIGINAL_DIR, 'hero-journey-banner.jpg', 'hero-journey-banner', 'center'],
+    [GENERATED_DIR, 'hero-1-jee-neet.jpg', 'hero-1-jee-neet', 'right'],
+    [GENERATED_DIR, 'hero-2-neet-bio.jpg', 'hero-2-neet-bio', 'right'],
+    [GENERATED_DIR, 'hero-3-sainik-rimc.jpg', 'hero-3-sainik-rimc', 'right'],
+    [GENERATED_DIR, 'hero-4-nda-defence.jpg', 'hero-4-nda-defence', 'right'],
+    [GENERATED_DIR, 'hero-5-super30.jpg', 'hero-5-super30', 'right'],
   ];
 
   const allStats = [];
-  for (const [src, base] of heroMap) {
-    const stats = await processHeroSlide(src, base);
+  for (const [dir, src, base, pos] of heroMap) {
+    const stats = await processHeroSlide(dir, src, base, pos);
     allStats.push(...stats);
   }
 
