@@ -5,7 +5,7 @@ import { HERO_SLIDES } from '../data/slides';
 <section aria-label="Featured Highlights" class="bg-[#072748]">
   <div
     id="hero-carousel"
-    class="relative w-full overflow-hidden bg-[#072748] h-[230px] sm:h-[360px] md:h-[520px] lg:h-[78vh] lg:min-h-[520px] lg:max-h-[720px]"
+    class="relative w-full overflow-hidden bg-[#072748] h-[490px] sm:h-[460px] md:h-[520px] lg:h-[78vh] lg:min-h-[520px] lg:max-h-[720px]"
     role="region"
     aria-roledescription="carousel"
     aria-label="Future Developer Rohtak campus and student highlights"
@@ -14,16 +14,17 @@ import { HERO_SLIDES } from '../data/slides';
       {HERO_SLIDES.map((slide, index) => {
         const isFirst = index === 0;
         return (
-          <div
+          <article
             class:list={[
               'hero-slide absolute inset-0 h-full w-full transition-opacity duration-700 ease-out',
               isFirst ? 'is-active z-10 opacity-100' : 'hidden pointer-events-none z-0 opacity-0',
             ]}
             data-slide-index={index}
             aria-hidden={isFirst ? 'false' : 'true'}
+            inert={!isFirst}
             aria-label={`Slide ${index + 1} of ${HERO_SLIDES.length}: ${slide.tabLabel}`}
           >
-            <picture class="block h-full w-full">
+            <picture class="absolute inset-0 block h-full w-full">
               <source
                 srcset={isFirst ? `/images/hero/${slide.imageBase}-640.webp 640w, /images/hero/${slide.imageBase}-1280.webp 1280w, /images/hero/${slide.imageBase}-1920.webp 1920w` : undefined}
                 data-srcset={!isFirst ? `/images/hero/${slide.imageBase}-640.webp 640w, /images/hero/${slide.imageBase}-1280.webp 1280w, /images/hero/${slide.imageBase}-1920.webp 1920w` : undefined}
@@ -51,7 +52,53 @@ import { HERO_SLIDES } from '../data/slides';
                 class="hero-photo h-full w-full object-cover object-center"
               />
             </picture>
-          </div>
+
+            <!-- Neutral dark gradient scrim for text legibility -->
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/20 md:bg-gradient-to-r md:from-black/80 md:via-black/45 md:to-transparent"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Slide Text Overlay -->
+            <div class="relative z-10 mx-auto flex h-full max-w-7xl items-center px-12 pb-14 pt-6 sm:px-14 md:px-16 md:pb-16 lg:px-20">
+              <div class="max-w-xl space-y-2.5 text-white sm:space-y-4">
+                <p class="inline-flex items-center rounded-full border border-[#93C5FD]/60 bg-black/65 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#BAE0FF] sm:px-3.5 sm:text-xs">
+                  {slide.eyebrow}
+                </p>
+                <h2 class="hero-headline text-[1.45rem] font-bold text-white sm:text-4xl lg:text-[3.2rem]">
+                  {slide.headline}
+                </h2>
+                <p class="max-w-lg text-xs leading-snug text-white/95 sm:text-base sm:leading-relaxed lg:text-lg">
+                  {slide.description}
+                </p>
+
+                <!-- 3 Chips -->
+                <ul class="flex flex-wrap gap-1.5 sm:gap-2" aria-label="Program highlights">
+                  {slide.chips.map((chip) => (
+                    <li class="rounded-full border border-white/30 bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-[#DCEAF7] sm:px-3 sm:text-xs">
+                      {chip}
+                    </li>
+                  ))}
+                </ul>
+
+                <!-- 2 Buttons -->
+                <div class="flex flex-wrap items-center gap-2 pt-1 sm:gap-3">
+                  <a
+                    href={slide.primaryCta.href}
+                    class="btn-shine inline-flex min-h-[44px] items-center rounded-full bg-[#DCEAF7] px-4 py-2 text-xs font-bold text-[#072748] shadow-md hover:bg-white sm:min-h-[46px] sm:px-6 sm:py-2.5 sm:text-sm"
+                  >
+                    {slide.primaryCta.label}
+                  </a>
+                  <a
+                    href={slide.secondaryCta.href}
+                    class="inline-flex min-h-[44px] items-center rounded-full border-2 border-white/85 bg-black/55 px-4 py-2 text-xs font-bold text-white transition-colors hover:border-[#93C5FD] hover:text-[#BAE0FF] sm:min-h-[46px] sm:px-6 sm:py-2.5 sm:text-sm"
+                  >
+                    {slide.secondaryCta.label}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
         );
       })}
     </div>
@@ -139,6 +186,7 @@ import { HERO_SLIDES } from '../data/slides';
         incoming.classList.remove('hidden', 'pointer-events-none', 'z-0', 'opacity-0');
         incoming.classList.add('z-10');
         incoming.setAttribute('aria-hidden', 'false');
+        incoming.inert = false;
         requestAnimationFrame(() => {
           incoming.classList.add('is-active', 'opacity-100');
         });
@@ -148,6 +196,7 @@ import { HERO_SLIDES } from '../data/slides';
         outgoing.classList.remove('is-active', 'z-10', 'opacity-100');
         outgoing.classList.add('z-0', 'opacity-0', 'pointer-events-none');
         outgoing.setAttribute('aria-hidden', 'true');
+        outgoing.inert = true;
         window.setTimeout(() => {
           if (!outgoing.classList.contains('is-active')) {
             outgoing.classList.add('hidden');
