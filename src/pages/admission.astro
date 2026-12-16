@@ -1,0 +1,53 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { SITE } from '../config/site';
+import { buildBreadcrumbSchema } from '../utils/seo';
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Admission Form' }];
+const title = `Admission Form (${SITE.admissionSession}) | Future Developer Rohtak`;
+const description =
+  `Apply online for ${SITE.admissionSession} admissions at Future Developer – A School of Competition, Rohtak (CBSE & HBSE, Nursery–12th & Coaching).`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/admission/"
+  schemas={[buildBreadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    eyebrow={`Online Admission ${SITE.admissionSession}`}
+    title={`Admission Form (${SITE.admissionSession})`}
+    description="Apply for school admission (Nursery to Class 12, CBSE & Haryana Board) or competitive coaching for IIT-JEE, NEET, NDA, Sainik School, RMS, JNV & RIMC."
+    crumbs={crumbs}
+  />
+
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border-2 border-[#072748] bg-[#DCEAF7] p-5 text-[#0D233A]">
+        <div>
+          <p class="font-display text-lg font-bold">Need help filling out the form?</p>
+          <p class="text-sm">Call our admission helpline or visit {SITE.address.full}.</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <a href={SITE.phones[0].tel} class="inline-flex min-h-[44px] items-center rounded-full bg-[#072748] px-5 py-2 text-sm font-bold text-white">
+            Call {SITE.phones[0].display}
+          </a>
+          <a href={SITE.phones[1].tel} class="inline-flex min-h-[44px] items-center rounded-full border-2 border-[#072748] bg-white px-5 py-2 text-sm font-bold text-[#0D233A]">
+            Call {SITE.phones[1].display}
+          </a>
+        </div>
+      </div>
+
+      <EnquiryForm
+        variant="admission"
+        formId="online-admission-form"
+        heading="Student Admission Details"
+        description="All fields match our campus admission register. After submission, our office will schedule your interaction & counselling."
+        submitLabel="Submit Admission Form"
+      />
+    </div>
+  </section>
+</BaseLayout>

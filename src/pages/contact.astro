@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { SITE } from '../config/site';
+import { buildBreadcrumbSchema } from '../utils/seo';
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Contact Us' }];
+const title = 'Contact Future Developer Rohtak | Sector 34 Suncity';
+const description =
+  'Contact Future Developer, Sector 34, Suncity, Rohtak. Call 9254358809 or 9812358808, or chat on WhatsApp for admission enquiries.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/contact/"
+  schemas={[buildBreadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    eyebrow="Rohtak Campus"
+    title="Contact Us"
+    description={`Visit us at ${SITE.address.full}, call 9254358809 / 9812358808, or send your admission enquiry online.`}
+    crumbs={crumbs}
+  />
+
+  <ContactSection id="contact-page-section" />
+</BaseLayout>

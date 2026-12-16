@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Page Not Found (404) | Future Developer Rohtak';
+const description =
+  'The page you are looking for moved or no longer exists. Explore courses, Super-30, or admission forms at Future Developer, Rohtak.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <section class="py-20 sm:py-28">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <div class="rounded-[30px] border-2 border-[#072748] bg-white p-8 shadow-[8px_8px_0_#072748] sm:p-12">
+        <span class="inline-flex rounded-full bg-[#072748] px-4 py-1.5 font-display text-sm font-bold text-[#DCEAF7]">
+          Error 404
+        </span>
+        <h1 class="hero-headline mt-4 text-4xl font-bold text-[#0D233A] sm:text-5xl">
+          Page Not Found
+        </h1>
+        <p class="mx-auto mt-3 max-w-lg text-base text-[#4B617A]">
+          The page you requested may have moved to a new URL. Use the links below to explore our coaching courses, Super-30 registration, or admission form.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a
+            href="/"
+            class="btn-shine inline-flex min-h-[46px] items-center rounded-full bg-[#0A3D6E] px-6 py-2.5 text-sm font-bold text-white"
+          >
+            Back to Home
+          </a>
+          <a
+            href="/courses/"
+            class="inline-flex min-h-[46px] items-center rounded-full border-2 border-[#072748] bg-[#DCEAF7] px-6 py-2.5 text-sm font-bold text-[#0D233A]"
+          >
+            Explore Courses
+          </a>
+          <a
+            href="/admission/"
+            class="inline-flex min-h-[46px] items-center rounded-full border-2 border-[#072748] bg-white px-6 py-2.5 text-sm font-bold text-[#0D233A]"
+          >
+            Admission Form
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

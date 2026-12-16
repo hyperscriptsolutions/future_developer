@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import CountersBand from '../components/CountersBand.astro';
+import CoursesCarousel from '../components/CoursesCarousel.astro';
+import Super30Band from '../components/Super30Band.astro';
+import WhyUsBand from '../components/WhyUsBand.astro';
+import ResultsGallerySection from '../components/ResultsGallerySection.astro';
+import ReviewsSlider from '../components/ReviewsSlider.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { COURSES } from '../data/courses';
+import { HOME_FAQS } from '../data/faqs';
+import { buildCourseSchema, buildFaqSchema } from '../utils/seo';
+
+const title = 'JEE, NEET, NDA & Sainik Coaching Rohtak | Future Developer';
+const description =
+  'Best coaching in Rohtak for IIT-JEE, NEET, NDA, Sainik School, RIMC, Foundation & Super-30. Safe CCTV campus in Sector 34, Suncity. Call 9254358809.';
+
+const schemas = [
+  ...COURSES.map(buildCourseSchema),
+  buildFaqSchema(HOME_FAQS),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/"
+  preloadHeroLcp={true}
+  schemas={schemas}
+>
+  <!-- 2. Hero Photo Slider -->
+  <HeroSlider />
+
+  <!-- 3. Counters Band -->
+  <CountersBand />
+
+  <!-- 5. Courses Horizontal Scroll-Snap Cards -->
+  <CoursesCarousel />
+
+  <!-- 6. Super-30 Band -->
+  <Super30Band />
+
+  <!-- 7. Why Us (Dark Deep Band) -->
+  <WhyUsBand />
+
+  <!-- 8. Results & Gallery -->
+  <ResultsGallerySection />
+
+  <!-- 9. Reviews Slider (Marked TODO Placeholder) -->
+  <ReviewsSlider />
+
+  <!-- 10. FAQ Accordion -->
+  <FaqAccordion items={HOME_FAQS} />
+
+  <!-- 11. Contact & Enquiry Form -->
+  <ContactSection />
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import { SITE } from '../config/site';
+---
+
+<section id="super-30" class="py-8 sm:py-12">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="fd-super30-band relative overflow-hidden rounded-[28px] border border-[#B5CFE8] p-7 text-[#0D233A] shadow-sm sm:p-12">
+      <div class="relative grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+        <div class="reveal-up space-y-5">
+          <span class="inline-flex items-center gap-2 rounded-full bg-[#072748] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
+            Session {SITE.admissionSession} · Merit Scholarship Batch
+          </span>
+          <h2 class="hero-headline text-3xl font-bold text-[#072748] sm:text-5xl">
+            Registration Open for Super-30
+          </h2>
+          <p class="max-w-xl text-base leading-relaxed text-[#143352] sm:text-lg">
+            Our dedicated 30-seat merit batch selects motivated learners through screening for focused coaching, personal mentoring, and scholarship support in Rohtak.
+          </p>
+          <ul class="flex flex-wrap gap-2.5 text-xs font-bold">
+            <li class="rounded-full border border-[#072748]/20 bg-white/85 px-4 py-2 text-[#072748]">30 Focused Seats</li>
+            <li class="rounded-full border border-[#072748]/20 bg-white/85 px-4 py-2 text-[#072748]">Personal Study Plan</li>
+            <li class="rounded-full border border-[#072748]/20 bg-white/85 px-4 py-2 text-[#072748]">Scholarship Screening</li>
+          </ul>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a
+              href="/super-30/"
+              class="btn-shine inline-flex min-h-[48px] items-center rounded-full bg-[#072748] px-7 py-3 text-sm font-bold text-white shadow-md hover:bg-[#0A3D6E]"
+            >
+              Register for Super-30 →
+            </a>
+            <a
+              href={SITE.phones[1].tel}
+              class="inline-flex min-h-[48px] items-center rounded-full border border-[#072748]/30 bg-white/90 px-6 py-3 text-sm font-bold text-[#072748] transition-colors hover:bg-white"
+            >
+              Call Helpline: {SITE.phones[1].display}
+            </a>
+          </div>
+        </div>
+
+        <!-- Big Animated "30" -->
+        <div class="reveal-up flex flex-col items-center justify-center rounded-[26px] border border-[#0A3D6E]/20 bg-[#072748] p-8 text-center text-white shadow-lg">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#BAE0FF]">
+            Super Batch Capacity
+          </span>
+          <div
+            id="super30-number"
+            class="font-display text-[7.5rem] font-bold leading-none tracking-tighter text-[#DCEAF7] sm:text-[9.5rem]"
+            aria-label="30 seats"
+          >
+            30
+          </div>
+          <p class="mt-2 font-display text-lg font-bold text-white">
+            Selected Aspirants · Rohtak
+          </p>
+          <p class="mt-1 text-xs text-[#AFC9E4]">
+            Apply online or confirm on WhatsApp +91 9812358808
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

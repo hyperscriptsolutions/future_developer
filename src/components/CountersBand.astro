@@ -1,0 +1,89 @@
+---
+const counters = [
+  {
+    target: 6,
+    label: 'Specialized Courses',
+    detail: 'IIT-JEE, NEET, Foundation 6–10, Sainik, RIMC & NDA',
+  },
+  {
+    target: 30,
+    label: 'Super-30 Seats',
+    detail: 'Focused merit batch with personal mentoring & tests',
+  },
+  {
+    target: 720,
+    label: 'Marks (NEET UG)',
+    detail: 'Physics, Chemistry & Biology (verify every year)',
+  },
+  {
+    target: 1800,
+    label: 'Marks (NDA Total)',
+    detail: '900 Written (Maths 300 + GAT 600) + 900 SSB',
+  },
+];
+---
+
+<section id="counters-band" class="fd-counters-band py-14 text-white sm:py-16" aria-label="Key factual figures">
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {counters.map((item) => (
+        <div class="reveal-up rounded-[24px] border border-white/20 bg-[#072748]/85 p-6">
+          <p class="font-display text-4xl font-bold text-[#BAE0FF] sm:text-5xl">
+            <span class="count-up" data-target={item.target}>{item.target}</span>
+          </p>
+          <p class="mt-2 font-display text-lg font-bold text-white">{item.label}</p>
+          <p class="mt-1 text-sm leading-relaxed text-[#D7E6F5]">{item.detail}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const band = document.getElementById('counters-band');
+  if (band) {
+    const nums = Array.from(band.querySelectorAll<HTMLElement>('.count-up'));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let started = false;
+
+    const animateNumbers = () => {
+      if (started) return;
+      started = true;
+      if (reduced) return;
+
+      nums.forEach((el) => {
+        const target = Number(el.dataset.target || '0');
+        const duration = 1100;
+        const startTime = performance.now();
+
+        const step = (now: number) => {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(target * eased).toString();
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = target.toString();
+          }
+        };
+        el.textContent = '0';
+        requestAnimationFrame(step);
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            animateNumbers();
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.2 }
+      );
+      obs.observe(band);
+    } else {
+      animateNumbers();
+    }
+  }
+</script>

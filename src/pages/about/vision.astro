@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { ABOUT_CONTENT } from '../../data/about';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Our Vision' },
+];
+const title = 'Our Vision | Future Developer Coaching Rohtak';
+const description =
+  'Our vision at Future Developer Rohtak: inspiring academic excellence, innovative teaching, lifelong learning, and future leadership.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/about/vision/"
+  schemas={[buildBreadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    eyebrow="Purpose & Direction"
+    title="Our Vision"
+    description={ABOUT_CONTENT.vision.quote}
+    crumbs={crumbs}
+  />
+
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="fd-course-card p-7 sm:p-10">
+        <h2 class="font-display text-2xl font-bold text-[#0D233A] sm:text-3xl">
+          What We Aim to Achieve
+        </h2>
+        <ul class="mt-6 space-y-4">
+          {ABOUT_CONTENT.vision.pillars.map((pillar, i) => (
+            <li class="flex items-start gap-4 rounded-2xl bg-[#F4F8FC]/65 p-4 text-base text-[#0D233A]">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0A3D6E] font-display text-sm font-bold text-[#DCEAF7]">
+                0{i + 1}
+              </span>
+              <span>{pillar}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 font-display text-lg font-bold text-[#0A3D6E]">
+          We strive to shape future leaders, innovators, and professionals who will drive progress and create a better world.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/about/mission/" class="btn-shine inline-flex min-h-[44px] items-center rounded-full bg-[#0A3D6E] px-6 py-2.5 text-sm font-bold text-white">
+            Read Our Mission →
+          </a>
+          <a href="/admission/" class="inline-flex min-h-[44px] items-center rounded-full border-2 border-[#072748] bg-[#DCEAF7] px-6 py-2.5 text-sm font-bold text-[#0D233A]">
+            Apply for Admission
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

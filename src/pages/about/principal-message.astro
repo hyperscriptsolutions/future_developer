@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { ABOUT_CONTENT } from '../../data/about';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Principal Message' },
+];
+const msg = ABOUT_CONTENT.principalMessage;
+const title = 'Principal Message | Future Developer Rohtak';
+const description =
+  'Read the message from Mrs. Manisha Bhankar, Principal of Future Developer – A School of Competition, Rohtak.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/about/principal-message/"
+  schemas={[buildBreadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    eyebrow="Academic Leadership"
+    title="Principal’s Message"
+    description={`${msg.name} — ${msg.role}`}
+    crumbs={crumbs}
+  />
+
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <article class="fd-course-card p-7 sm:p-10">
+        <p class="font-display text-lg font-bold text-[#0A3D6E]">{msg.greeting}</p>
+        <div class="mt-5 space-y-4 text-base leading-relaxed text-[#0D233A]">
+          {msg.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+        <footer class="mt-8 border-t border-[#C8D9EA] pt-6">
+          <p class="text-sm text-[#4B617A]">Best regards,</p>
+          <p class="mt-1 font-display text-xl font-bold text-[#0D233A]">{msg.name}</p>
+          <p class="text-sm font-semibold text-[#0A3D6E]">{msg.role}</p>
+        </footer>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

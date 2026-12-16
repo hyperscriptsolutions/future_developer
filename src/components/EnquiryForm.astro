@@ -1,0 +1,698 @@
+---
+import { SITE, buildWhatsAppUrl } from '../config/site';
+
+interface Props {
+  variant?: 'compact' | 'admission' | 'super30';
+  columns?: 1 | 2;
+  formId?: string;
+  submitLabel?: string;
+  heading?: string;
+  description?: string;
+}
+
+const {
+  variant = 'compact',
+  columns = 2,
+  formId = `fd-form-${variant}`,
+  submitLabel = variant === 'super30'
+    ? 'Submit Super-30 Registration'
+    : variant === 'admission'
+      ? 'Submit Admission Form'
+      : 'Send Enquiry',
+  heading,
+  description,
+} = Astro.props;
+
+const provider = import.meta.env.PUBLIC_FORM_PROVIDER || 'web3forms';
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
+const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || '';
+
+const actionUrl =
+  provider === 'formspree' && formspreeEndpoint
+    ? formspreeEndpoint
+    : 'https://api.web3forms.com/submit';
+
+const isConfigured =
+  (provider === 'formspree' && Boolean(formspreeEndpoint)) ||
+  (provider === 'web3forms' && Boolean(web3formsKey));
+
+const waFallback = buildWhatsAppUrl(
+  variant === 'super30'
+    ? `Hello Future Developer Rohtak, I want to register for Super-30 (${SITE.admissionSession}).`
+    : variant === 'admission'
+      ? `Hello Future Developer Rohtak, I want to submit an admission enquiry for ${SITE.admissionSession}.`
+      : `Hello Future Developer Rohtak, I have an admission enquiry.`
+);
+---
+
+<div class="self-start rounded-[26px] border border-[#C8D9EA] bg-white p-6 shadow-md sm:p-8">
+  {heading && (
+    <h2 class="font-display text-2xl font-bold text-[#0D233A] sm:text-3xl">
+      {heading}
+    </h2>
+  )}
+  {description && (
+    <p class="mt-2 text-sm text-[#4B617A] sm:text-base">
+      {description}
+    </p>
+  )}
+
+  <form
+    id={formId}
+    action={actionUrl}
+    method="POST"
+    novalidate
+    class:list={['space-y-4', (heading || description) && 'mt-6']}
+    data-fd-form
+    data-provider={provider}
+    data-configured={isConfigured ? 'true' : 'false'}
+    data-variant={variant}
+    data-whatsapp-number={SITE.whatsappNumber}
+  >
+    {provider === 'web3forms' && (
+      <input type="hidden" name="access_key" value={web3formsKey} />
+    )}
+    <input
+      type="hidden"
+      name="subject"
+      value={`Future Developer Rohtak — ${variant.toUpperCase()} Enquiry (${SITE.admissionSession})`}
+    />
+    <input type="hidden" name="from_name" value="Future Developer Website" />
+
+    <!-- Honeypot field (anti-spam) -->
+    <div class="hidden" aria-hidden="true">
+      <label for={`${formId}-botcheck`}>Leave this field blank</label>
+      <input
+        id={`${formId}-botcheck`}
+        type="text"
+        name="botcheck"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    {variant === 'compact' && (
+      <div class:list={['grid gap-4', columns === 2 ? 'sm:grid-cols-2' : 'grid-cols-1']}>
+        <div>
+          <label for={`${formId}-name`} class="block text-sm font-bold text-[#0D233A]">
+            Student / Parent Name <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-name`}
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            placeholder="e.g. Aarav Sharma"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="name"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-phone`} class="block text-sm font-bold text-[#0D233A]">
+            Phone / WhatsApp Number <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-phone`}
+            name="phone"
+            type="tel"
+            required
+            inputmode="numeric"
+            autocomplete="tel"
+            placeholder="10-digit mobile number"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="phone"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-course`} class="block text-sm font-bold text-[#0D233A]">
+            Course / Exam Interest <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <select
+            id={`${formId}-course`}
+            name="course"
+            required
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          >
+            <option value="">-- Select Course --</option>
+            <option value="IIT-JEE (Main + Advanced)">IIT-JEE (Main + Advanced)</option>
+            <option value="NEET UG">NEET UG</option>
+            <option value="Foundation Class 6-10">Foundation Class 6–10</option>
+            <option value="Sainik School / RMS / JNV">Sainik School / RMS / JNV</option>
+            <option value="RIMC (Class 8)">RIMC (Class 8)</option>
+            <option value="NDA (Written + SSB)">NDA (Written + SSB)</option>
+            <option value="Super-30 Batch">Super-30 Scholarship Batch</option>
+            <option value="School Admission (Nursery-12)">School Admission (Nursery–12th)</option>
+          </select>
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="course"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-class`} class="block text-sm font-bold text-[#0D233A]">
+            Current / Target Class
+          </label>
+          <input
+            id={`${formId}-class`}
+            name="student_class"
+            type="text"
+            placeholder="e.g. Class 9 / Class 11"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+        </div>
+
+        <div class:list={[columns === 2 && 'sm:col-span-2']}>
+          <label for={`${formId}-message`} class="block text-sm font-bold text-[#0D233A]">
+            Message or Question
+          </label>
+          <textarea
+            id={`${formId}-message`}
+            name="message"
+            rows="3"
+            placeholder="Share your preferred batch timing, school board, or query..."
+            class="mt-1.5 w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          ></textarea>
+        </div>
+      </div>
+    )}
+
+    {variant === 'super30' && (
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for={`${formId}-name`} class="block text-sm font-bold text-[#0D233A]">
+            Student Name <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-name`}
+            name="name"
+            type="text"
+            required
+            placeholder="Your full name"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="name"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-father`} class="block text-sm font-bold text-[#0D233A]">
+            Father’s Name <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-father`}
+            name="father_name"
+            type="text"
+            required
+            placeholder="Father's full name"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="father_name"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-phone`} class="block text-sm font-bold text-[#0D233A]">
+            Phone No. <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-phone`}
+            name="phone"
+            type="tel"
+            required
+            inputmode="numeric"
+            placeholder="10-digit mobile number"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="phone"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-class`} class="block text-sm font-bold text-[#0D233A]">
+            Your Class <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-class`}
+            name="student_class"
+            type="text"
+            required
+            placeholder="e.g. Class 8 / Class 10"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="student_class"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-school`} class="block text-sm font-bold text-[#0D233A]">
+            Current School <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-school`}
+            name="school"
+            type="text"
+            required
+            placeholder="School name"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="school"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-city`} class="block text-sm font-bold text-[#0D233A]">
+            City <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-city`}
+            name="city"
+            type="text"
+            required
+            placeholder="e.g. Rohtak"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="city"></p>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for={`${formId}-address`} class="block text-sm font-bold text-[#0D233A]">
+            Address <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <textarea
+            id={`${formId}-address`}
+            name="address"
+            rows="2"
+            required
+            placeholder="Full residential address"
+            class="mt-1.5 w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          ></textarea>
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="address"></p>
+        </div>
+      </div>
+    )}
+
+    {variant === 'admission' && (
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <label for={`${formId}-adm-class`} class="block text-sm font-bold text-[#0D233A]">
+            Admission For Class <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-adm-class`}
+            name="admission_class"
+            type="text"
+            required
+            placeholder="e.g. Nursery to 12th / Coaching"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="admission_class"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-board`} class="block text-sm font-bold text-[#0D233A]">
+            Board <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <select
+            id={`${formId}-board`}
+            name="board"
+            required
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          >
+            <option value="">-- Select Board --</option>
+            <option value="CBSE">CBSE</option>
+            <option value="Haryana Board">Haryana Board</option>
+          </select>
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="board"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-stream`} class="block text-sm font-bold text-[#0D233A]">
+            Select Stream (if Class 11–12)
+          </label>
+          <select
+            id={`${formId}-stream`}
+            name="stream"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          >
+            <option value="">-- Select Stream --</option>
+            <option value="Science">Science</option>
+            <option value="Commerce">Commerce</option>
+            <option value="Arts">Arts</option>
+          </select>
+        </div>
+
+        <div>
+          <label for={`${formId}-name`} class="block text-sm font-bold text-[#0D233A]">
+            Student Name <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-name`}
+            name="name"
+            type="text"
+            required
+            placeholder="Student's full name"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="name"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-dob`} class="block text-sm font-bold text-[#0D233A]">
+            Student’s DOB <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-dob`}
+            name="dob"
+            type="date"
+            required
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="dob"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-course`} class="block text-sm font-bold text-[#0D233A]">
+            Competitive Track (optional)
+          </label>
+          <select
+            id={`${formId}-course`}
+            name="course"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          >
+            <option value="">School Only / Undecided</option>
+            <option value="IIT-JEE">IIT-JEE</option>
+            <option value="NEET UG">NEET UG</option>
+            <option value="Foundation 6-10">Foundation 6–10</option>
+            <option value="Sainik School / RMS / JNV">Sainik School / RMS / JNV</option>
+            <option value="RIMC">RIMC</option>
+            <option value="NDA">NDA</option>
+          </select>
+        </div>
+
+        <div>
+          <label for={`${formId}-father`} class="block text-sm font-bold text-[#0D233A]">
+            Father Name <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-father`}
+            name="father_name"
+            type="text"
+            required
+            placeholder="Father's name"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="father_name"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-father-occ`} class="block text-sm font-bold text-[#0D233A]">
+            Father Occupation
+          </label>
+          <input
+            id={`${formId}-father-occ`}
+            name="father_occupation"
+            type="text"
+            placeholder="Occupation"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+        </div>
+
+        <div>
+          <label for={`${formId}-phone`} class="block text-sm font-bold text-[#0D233A]">
+            Father Phone Number <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-phone`}
+            name="phone"
+            type="tel"
+            required
+            inputmode="numeric"
+            placeholder="10-digit mobile number"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="phone"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-mother`} class="block text-sm font-bold text-[#0D233A]">
+            Mother Name <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <input
+            id={`${formId}-mother`}
+            name="mother_name"
+            type="text"
+            required
+            placeholder="Mother's name"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="mother_name"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-mother-occ`} class="block text-sm font-bold text-[#0D233A]">
+            Mother Occupation
+          </label>
+          <input
+            id={`${formId}-mother-occ`}
+            name="mother_occupation"
+            type="text"
+            placeholder="Occupation"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+        </div>
+
+        <div>
+          <label for={`${formId}-mother-phone`} class="block text-sm font-bold text-[#0D233A]">
+            Mother Phone Number
+          </label>
+          <input
+            id={`${formId}-mother-phone`}
+            name="mother_phone"
+            type="tel"
+            inputmode="numeric"
+            placeholder="10-digit mobile number"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="mother_phone"></p>
+        </div>
+
+        <div>
+          <label for={`${formId}-prev-school`} class="block text-sm font-bold text-[#0D233A]">
+            Previous School
+          </label>
+          <input
+            id={`${formId}-prev-school`}
+            name="previous_school"
+            type="text"
+            placeholder="School name"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+        </div>
+
+        <div>
+          <label for={`${formId}-prev-class`} class="block text-sm font-bold text-[#0D233A]">
+            Previous Class
+          </label>
+          <input
+            id={`${formId}-prev-class`}
+            name="previous_class"
+            type="text"
+            placeholder="e.g. Class 8"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+        </div>
+
+        <div>
+          <label for={`${formId}-prev-result`} class="block text-sm font-bold text-[#0D233A]">
+            Previous Result (%)
+          </label>
+          <input
+            id={`${formId}-prev-result`}
+            name="previous_result"
+            type="text"
+            placeholder="e.g. 88%"
+            class="mt-1.5 min-h-[46px] w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          />
+        </div>
+
+        <div class="sm:col-span-2 lg:col-span-3">
+          <label for={`${formId}-address`} class="block text-sm font-bold text-[#0D233A]">
+            Residential Address <span class="text-[#0A3D6E]">*</span>
+          </label>
+          <textarea
+            id={`${formId}-address`}
+            name="address"
+            rows="2"
+            required
+            placeholder="House/Sector, Rohtak / District, PIN"
+            class="mt-1.5 w-full rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-base text-[#0D233A] focus:border-[#0A3D6E] focus:bg-white"
+          ></textarea>
+          <p class="mt-1 hidden text-xs font-semibold text-red-700" data-error-for="address"></p>
+        </div>
+      </div>
+    )}
+
+    <div
+      data-form-status
+      role="status"
+      aria-live="polite"
+      class="hidden rounded-2xl border-2 p-4 text-sm font-semibold"
+    ></div>
+
+    <div class="flex flex-wrap items-center gap-3 pt-2">
+      <button
+        type="submit"
+        class="btn-shine inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#0A3D6E] px-7 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#072748] disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {submitLabel}
+      </button>
+
+      <a
+        href={waFallback}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-wa-dynamic
+        class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#C8D9EA] bg-[#DCEAF7] px-6 py-3 text-sm font-bold text-[#0D233A] transition-colors hover:bg-[#072748] hover:text-white"
+      >
+        <span>Chat on WhatsApp</span>
+      </a>
+    </div>
+  </form>
+</div>
+
+<script>
+  const normalizePhone = (raw: string) => raw.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+
+  document.querySelectorAll<HTMLFormElement>('[data-fd-form]').forEach((form) => {
+    const statusBox = form.querySelector<HTMLElement>('[data-form-status]');
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const waLink = form.querySelector<HTMLAnchorElement>('[data-wa-dynamic]');
+    const waNum = form.dataset.whatsappNumber || '919254358809';
+    const isConfigured = form.dataset.configured === 'true';
+
+    const showFieldError = (name: string, msg: string) => {
+      const errEl = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      const field = form.querySelector<HTMLElement>(`[name="${name}"]`);
+      if (errEl) {
+        errEl.textContent = msg;
+        errEl.classList.toggle('hidden', !msg);
+      }
+      if (field) {
+        field.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      }
+    };
+
+    const setStatus = (type: 'success' | 'error' | 'info', message: string) => {
+      if (!statusBox) return;
+      statusBox.textContent = message;
+      statusBox.classList.remove('hidden', 'border-red-600', 'bg-red-50', 'text-red-800', 'border-[#0A3D6E]', 'bg-[#F4F8FC]', 'text-[#0D233A]');
+      if (type === 'error') {
+        statusBox.classList.add('border-red-600', 'bg-red-50', 'text-red-800');
+      } else {
+        statusBox.classList.add('border-[#0A3D6E]', 'bg-[#F4F8FC]', 'text-[#0D233A]');
+      }
+    };
+
+    const buildSummaryText = () => {
+      const data = new FormData(form);
+      const lines: string[] = [];
+      for (const [k, v] of data.entries()) {
+        if (['access_key', 'subject', 'from_name', 'botcheck'].includes(k)) continue;
+        const val = String(v).trim();
+        if (val) lines.push(`${k.replace(/_/g, ' ')}: ${val}`);
+      }
+      return `Hello Future Developer Rohtak (${form.dataset.variant || 'enquiry'}):\n${lines.join('\n')}`;
+    };
+
+    // Keep WhatsApp link updated with entered details
+    form.addEventListener('input', () => {
+      if (waLink) {
+        waLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent(buildSummaryText())}`;
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Honeypot check
+      const hp = form.querySelector<HTMLInputElement>('input[name="botcheck"]');
+      if (hp && hp.value.trim() !== '') {
+        return;
+      }
+
+      let valid = true;
+      const requiredFields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]'));
+      requiredFields.forEach((field) => {
+        const val = field.value.trim();
+        if (!val) {
+          showFieldError(field.name, 'This field is required.');
+          valid = false;
+        } else {
+          showFieldError(field.name, '');
+        }
+      });
+
+      const phoneField = form.querySelector<HTMLInputElement>('input[name="phone"]');
+      if (phoneField) {
+        const digits = normalizePhone(phoneField.value);
+        if (digits.length !== 10) {
+          showFieldError('phone', 'Please enter a valid 10-digit Indian mobile number.');
+          valid = false;
+        } else {
+          showFieldError('phone', '');
+        }
+      }
+
+      const motherPhone = form.querySelector<HTMLInputElement>('input[name="mother_phone"]');
+      if (motherPhone && motherPhone.value.trim() !== '') {
+        const digits = normalizePhone(motherPhone.value);
+        if (digits.length !== 10) {
+          showFieldError('mother_phone', 'Enter a valid 10-digit mobile number or leave blank.');
+          valid = false;
+        } else {
+          showFieldError('mother_phone', '');
+        }
+      }
+
+      if (!valid) {
+        setStatus('error', 'Please review the highlighted fields above.');
+        const firstInvalid = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+        firstInvalid?.focus();
+        return;
+      }
+
+      if (!isConfigured) {
+        // TODO: Add PUBLIC_WEB3FORMS_KEY or PUBLIC_FORMSPREE_ENDPOINT in .env
+        const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(buildSummaryText())}`;
+        if (waLink) waLink.href = waUrl;
+        setStatus(
+          'info',
+          'Form key not configured in .env yet (TODO). Click "Chat on WhatsApp" below to send your pre-filled enquiry immediately, or call 9254358809.'
+        );
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      setStatus('info', 'Submitting your enquiry...');
+
+      try {
+        const resp = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+        form.reset();
+        setStatus(
+          'success',
+          'Thank you! Your enquiry has been received. Our Rohtak admission desk will contact you shortly.'
+        );
+      } catch {
+        setStatus(
+          'error',
+          'Could not submit online right now. Please click "Chat on WhatsApp" or call 9254358809.'
+        );
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  });
+</script>

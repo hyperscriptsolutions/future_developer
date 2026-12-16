@@ -1,0 +1,244 @@
+---
+import { HERO_SLIDES } from '../data/slides';
+---
+
+<section aria-label="Featured Highlights" class="bg-[#072748]">
+  <div
+    id="hero-carousel"
+    class="relative w-full overflow-hidden bg-[#072748] h-[230px] sm:h-[360px] md:h-[520px] lg:h-[78vh] lg:min-h-[520px] lg:max-h-[720px]"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Future Developer Rohtak campus and student highlights"
+  >
+    <div id="hero-track" class="relative h-full w-full">
+      {HERO_SLIDES.map((slide, index) => {
+        const isFirst = index === 0;
+        return (
+          <div
+            class:list={[
+              'hero-slide absolute inset-0 h-full w-full transition-opacity duration-700 ease-out',
+              isFirst ? 'is-active z-10 opacity-100' : 'hidden pointer-events-none z-0 opacity-0',
+            ]}
+            data-slide-index={index}
+            aria-hidden={isFirst ? 'false' : 'true'}
+            aria-label={`Slide ${index + 1} of ${HERO_SLIDES.length}: ${slide.tabLabel}`}
+          >
+            <picture class="block h-full w-full">
+              <source
+                srcset={isFirst ? `/images/hero/${slide.imageBase}-640.webp 640w, /images/hero/${slide.imageBase}-1280.webp 1280w, /images/hero/${slide.imageBase}-1920.webp 1920w` : undefined}
+                data-srcset={!isFirst ? `/images/hero/${slide.imageBase}-640.webp 640w, /images/hero/${slide.imageBase}-1280.webp 1280w, /images/hero/${slide.imageBase}-1920.webp 1920w` : undefined}
+                sizes="100vw"
+                type="image/webp"
+              />
+              <source
+                srcset={isFirst ? `/images/hero/${slide.imageBase}-640.avif 640w, /images/hero/${slide.imageBase}-1280.avif 1280w, /images/hero/${slide.imageBase}-1920.avif 1920w` : undefined}
+                data-srcset={!isFirst ? `/images/hero/${slide.imageBase}-640.avif 640w, /images/hero/${slide.imageBase}-1280.avif 1280w, /images/hero/${slide.imageBase}-1920.avif 1920w` : undefined}
+                sizes="100vw"
+                type="image/avif"
+              />
+              <img
+                src={isFirst ? `/images/hero/${slide.imageBase}-1280.jpg` : 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'}
+                data-src={!isFirst ? `/images/hero/${slide.imageBase}-1280.jpg` : undefined}
+                srcset={isFirst ? `/images/hero/${slide.imageBase}-640.jpg 640w, /images/hero/${slide.imageBase}-1280.jpg 1280w, /images/hero/${slide.imageBase}-1920.jpg 1920w` : undefined}
+                data-srcset={!isFirst ? `/images/hero/${slide.imageBase}-640.jpg 640w, /images/hero/${slide.imageBase}-1280.jpg 1280w, /images/hero/${slide.imageBase}-1920.jpg 1920w` : undefined}
+                sizes="100vw"
+                alt={slide.alt}
+                width="1920"
+                height="1080"
+                fetchpriority={isFirst ? 'high' : 'auto'}
+                loading={isFirst ? 'eager' : 'lazy'}
+                decoding="async"
+                class="hero-photo h-full w-full object-cover object-center"
+              />
+            </picture>
+          </div>
+        );
+      })}
+    </div>
+
+    <!-- Minimal Prev / Next Arrow Controls -->
+    <button
+      type="button"
+      id="hero-prev"
+      aria-label="Previous slide"
+      class="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/55 text-white transition-colors hover:border-[#93C5FD] hover:text-[#BAE0FF]"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      id="hero-next"
+      aria-label="Next slide"
+      class="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/55 text-white transition-colors hover:border-[#93C5FD] hover:text-[#BAE0FF]"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+
+    <!-- Minimal Dot Indicators -->
+    <div class="absolute inset-x-0 bottom-2.5 z-20 flex justify-center">
+      <div class="flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-0.5" role="tablist" aria-label="Slide selector">
+        {HERO_SLIDES.map((slide, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-label={`Show ${slide.tabLabel}`}
+            data-hero-dot={idx}
+            class="hero-dot flex h-8 w-6 items-center justify-center"
+          >
+            <span
+              class:list={[
+                'block h-2 rounded-full transition-all',
+                idx === 0 ? 'w-5 bg-[#93C5FD]' : 'w-2 bg-white/60',
+              ]}
+            ></span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const carousel = document.getElementById('hero-carousel');
+  if (carousel) {
+    const slides = Array.from(carousel.querySelectorAll<HTMLElement>('.hero-slide'));
+    const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('.hero-dot'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let current = 0;
+    let timerId: number | undefined;
+
+    const hydrateSlide = (slideEl: HTMLElement | undefined) => {
+      if (!slideEl || slideEl.dataset.hydrated === 'true') return;
+      slideEl.querySelectorAll<HTMLSourceElement>('source[data-srcset]').forEach((srcEl) => {
+        if (srcEl.dataset.srcset) srcEl.srcset = srcEl.dataset.srcset;
+      });
+      const imgEl = slideEl.querySelector<HTMLImageElement>('img[data-src]');
+      if (imgEl) {
+        if (imgEl.dataset.srcset) imgEl.srcset = imgEl.dataset.srcset;
+        if (imgEl.dataset.src) imgEl.src = imgEl.dataset.src;
+      }
+      slideEl.dataset.hydrated = 'true';
+    };
+
+    const showSlide = (nextIdx: number) => {
+      const target = (nextIdx + slides.length) % slides.length;
+      if (target === current) return;
+
+      const incoming = slides[target];
+      const outgoing = slides[current];
+      hydrateSlide(incoming);
+      hydrateSlide(slides[(target + 1) % slides.length]);
+
+      if (incoming) {
+        incoming.classList.remove('hidden', 'pointer-events-none', 'z-0', 'opacity-0');
+        incoming.classList.add('z-10');
+        incoming.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => {
+          incoming.classList.add('is-active', 'opacity-100');
+        });
+      }
+
+      if (outgoing) {
+        outgoing.classList.remove('is-active', 'z-10', 'opacity-100');
+        outgoing.classList.add('z-0', 'opacity-0', 'pointer-events-none');
+        outgoing.setAttribute('aria-hidden', 'true');
+        window.setTimeout(() => {
+          if (!outgoing.classList.contains('is-active')) {
+            outgoing.classList.add('hidden');
+          }
+        }, 720);
+      }
+
+      dots.forEach((dot, i) => {
+        const active = i === target;
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        const pill = dot.querySelector('span');
+        if (pill) {
+          pill.classList.toggle('w-5', active);
+          pill.classList.toggle('bg-[#93C5FD]', active);
+          pill.classList.toggle('w-2', !active);
+          pill.classList.toggle('bg-white/60', !active);
+        }
+      });
+
+      current = target;
+    };
+
+    const startAuto = () => {
+      if (reducedMotion) return;
+      if (timerId) window.clearInterval(timerId);
+      // Continuous autoplay — does NOT pause on cursor hover
+      timerId = window.setInterval(() => {
+        showSlide(current + 1);
+      }, 5000);
+    };
+
+    if (!reducedMotion) {
+      window.setTimeout(() => hydrateSlide(slides[1]), 2000);
+      startAuto();
+    }
+
+    dots.forEach((dot, idx) =>
+      dot.addEventListener('click', () => {
+        showSlide(idx);
+        startAuto();
+      })
+    );
+
+    document.getElementById('hero-prev')?.addEventListener('click', () => {
+      showSlide(current - 1);
+      startAuto();
+    });
+    document.getElementById('hero-next')?.addEventListener('click', () => {
+      showSlide(current + 1);
+      startAuto();
+    });
+
+    carousel.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showSlide(current - 1);
+        startAuto();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        showSlide(current + 1);
+        startAuto();
+      }
+    });
+
+    let touchStartX = 0;
+    carousel.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0]?.screenX || 0;
+      },
+      { passive: true }
+    );
+    carousel.addEventListener(
+      'touchend',
+      (e) => {
+        const dx = (e.changedTouches[0]?.screenX || 0) - touchStartX;
+        if (Math.abs(dx) > 45) {
+          showSlide(dx < 0 ? current + 1 : current - 1);
+          startAuto();
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && timerId) {
+        window.clearInterval(timerId);
+        timerId = undefined;
+      } else if (!document.hidden) {
+        startAuto();
+      }
+    });
+  }
+</script>

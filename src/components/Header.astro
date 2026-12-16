@@ -1,0 +1,169 @@
+---
+import { SITE } from '../config/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-[#C8D9EA] bg-white/95 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+    <!-- Brand Logo -->
+    <a
+      href="/"
+      class="flex min-h-[44px] items-center gap-2.5 rounded-2xl pr-2 text-[#0D233A] transition-opacity hover:opacity-90"
+    >
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#072748] text-[#8BB8E3] shadow-sm" aria-hidden="true">
+        <svg class="h-7 w-7" viewBox="0 0 36 36" fill="none">
+          <ellipse cx="18" cy="18" rx="15" ry="6" transform="rotate(30 18 18)" stroke="currentColor" stroke-width="2" />
+          <ellipse cx="18" cy="18" rx="15" ry="6" transform="rotate(90 18 18)" stroke="#FFFFFF" stroke-width="2" />
+          <ellipse cx="18" cy="18" rx="15" ry="6" transform="rotate(150 18 18)" stroke="currentColor" stroke-width="2" />
+          <circle cx="18" cy="18" r="5.5" fill="#0A3D6E" />
+          <circle cx="18" cy="18" r="2.2" fill="#FFFFFF" />
+        </svg>
+      </span>
+      <span class="flex flex-col leading-tight">
+        <span class="font-display text-base font-bold tracking-tight text-[#0D233A] sm:text-lg">
+          Future Developer
+        </span>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4B617A]">
+          A School of Competition
+        </span>
+      </span>
+      <span class="sr-only">Home</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+      {SITE.navLinks.map((link) => {
+        const isActive =
+          link.href === '/'
+            ? currentPath === '/'
+            : !link.href.includes('#') && currentPath.startsWith(link.href);
+        return (
+          <a
+            href={link.href}
+            class:list={[
+              'inline-flex min-h-[44px] items-center rounded-full px-3.5 py-2 text-sm font-semibold transition-colors',
+              isActive
+                ? 'bg-[#0A3D6E] text-white'
+                : 'text-[#0D233A] hover:bg-[#E7F0F9] hover:text-[#0A3D6E]',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Desktop CTAs + Mobile Menu Button -->
+    <div class="flex items-center gap-2.5">
+      <a
+        href={SITE.phones[0].tel}
+        class="hidden min-h-[44px] items-center gap-2 rounded-full border border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2 text-sm font-bold text-[#0D233A] transition-colors hover:border-[#0A3D6E] hover:bg-[#E7F0F9] sm:inline-flex"
+        aria-label={`Call ${SITE.phones[0].display}`}
+      >
+        <svg class="h-4 w-4 text-[#0A3D6E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>{SITE.phones[0].display}</span>
+      </a>
+
+      <a
+        href="/admission/"
+        class="btn-shine hidden min-h-[44px] items-center rounded-full bg-[#0A3D6E] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#072748] sm:inline-flex"
+      >
+        Admission form
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#C8D9EA] bg-[#F4F8FC] text-[#0D233A] lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Open navigation menu"
+      >
+        <svg id="menu-icon-open" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <svg id="menu-icon-close" class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden border-t border-[#C8D9EA] bg-white px-4 pb-5 pt-3 lg:hidden"
+  >
+    <nav class="flex flex-col gap-1.5" aria-label="Mobile Primary">
+      {SITE.navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="flex min-h-[44px] items-center justify-between rounded-2xl px-4 py-2.5 text-base font-semibold text-[#0D233A] transition-colors hover:bg-[#E7F0F9] hover:text-[#0A3D6E]"
+        >
+          <span>{link.label}</span>
+          <span aria-hidden="true" class="text-[#0A3D6E]">→</span>
+        </a>
+      ))}
+      <a
+        href="/about/"
+        class="flex min-h-[44px] items-center justify-between rounded-2xl px-4 py-2.5 text-base font-semibold text-[#0D233A] transition-colors hover:bg-[#E7F0F9] hover:text-[#0A3D6E]"
+      >
+        <span>About Us</span>
+        <span aria-hidden="true" class="text-[#0A3D6E]">→</span>
+      </a>
+    </nav>
+    <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+      <a
+        href={SITE.phones[0].tel}
+        class="flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#C8D9EA] bg-[#F4F8FC] px-4 py-2.5 text-sm font-bold text-[#0D233A]"
+      >
+        Call {SITE.phones[0].display}
+      </a>
+      <a
+        href="/admission/"
+        class="flex min-h-[46px] items-center justify-center rounded-full bg-[#0A3D6E] px-4 py-2.5 text-sm font-bold text-white"
+      >
+        Admission form
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  if (toggleBtn && drawer && iconOpen && iconClose) {
+    const setMenu = (open: boolean) => {
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      drawer.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setMenu(!isOpen);
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>

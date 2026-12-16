@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin-700-normal.woff2") format("woff2");
+}
+
+@theme {
+  --color-bg: #F4F8FC;
+  --color-surface: #FFFFFF;
+  --color-ink: #0D233A;
+  --color-muted: #4B617A;
+  --color-primary: #0A3D6E;
+  --color-accent: #DCEAF7;
+  --color-deep: #072748;
+  --color-tint: #E7F0F9;
+  --color-line: #C8D9EA;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --fd-bg: #F4F8FC;
+    --fd-surface: #FFFFFF;
+    --fd-ink: #0D233A;
+    --fd-muted: #4B617A;
+    --fd-primary: #0A3D6E;
+    --fd-accent: #DCEAF7;
+    --fd-deep: #072748;
+    --fd-tint: #E7F0F9;
+    --fd-line: #C8D9EA;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--fd-bg);
+    color: var(--fd-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--fd-bg);
+    color: var(--fd-ink);
+    line-height: 1.65;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid #2B74B8;
+    outline-offset: 2px;
+  }
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+.fd-card {
+  background: var(--fd-surface);
+  border-radius: 26px;
+  border: 1.5px solid var(--fd-line);
+  box-shadow: 0 12px 30px -12px rgba(7, 39, 72, 0.1);
+}
+
+.fd-course-card {
+  background: var(--fd-surface);
+  border-radius: 26px;
+  border: 1.5px solid var(--fd-line);
+  box-shadow: 0 10px 26px -10px rgba(7, 39, 72, 0.12);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.fd-course-card:hover,
+.fd-course-card:focus-within {
+  transform: translateY(-4px);
+  border-color: #0A3D6E;
+  box-shadow: 0 18px 38px -12px rgba(10, 61, 110, 0.22);
+}
+
+/* Soft sky-blue gradient matching the uploaded reference */
+.fd-super30-band {
+  background: linear-gradient(135deg, #DCEAF7 0%, #A9CBE9 55%, #7FA9D1 100%);
+}
+
+@keyframes countersGradientShift {
+  0% {
+    transform: translateX(0%);
+  }
+  50% {
+    transform: translateX(-33.333%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.fd-counters-band {
+  position: relative;
+  overflow: hidden;
+  background-color: #0A3D6E;
+}
+
+.fd-counters-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 150%;
+  background: linear-gradient(110deg, #072748 0%, #114E8A 45%, #072748 85%, #114E8A 100%);
+  animation: countersGradientShift 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Button shine sweep */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  transform: translateX(280%) skewX(-20deg);
+}
+
+.btn-shine:hover {
+  transform: translateY(-2px);
+}
+
+/* Floating icons in Why Us band */
+@keyframes floatIcon {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-icon {
+  animation: floatIcon 4s ease-in-out infinite;
+}
+
+.float-icon-delay-1 {
+  animation-delay: 0.6s;
+}
+
+.float-icon-delay-2 {
+  animation-delay: 1.2s;
+}
+
+/* Pulsing WhatsApp Float */
+@keyframes waPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+.wa-pulse-ring {
+  animation: waPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Hero Ken Burns */
+@keyframes kenBurnsZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.hero-slide.is-active .hero-photo {
+  animation: kenBurnsZoom 8s ease-out 1.2s forwards;
+  will-change: transform;
+}
+
+/* Scroll reveal (once per element) */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

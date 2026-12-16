@@ -1,0 +1,177 @@
+---
+import { SITE, buildWhatsAppUrl } from '../config/site';
+import EnquiryForm from './EnquiryForm.astro';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'contact' } = Astro.props;
+const waUrl = buildWhatsAppUrl();
+---
+
+<section id={id} class="bg-[#E7F0F9]/60 py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <p class="inline-flex rounded-full border border-[#C8D9EA] bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0A3D6E]">
+        Visit or Connect
+      </p>
+      <h2 class="mt-3 font-display text-3xl font-bold text-[#0D233A] sm:text-4xl">
+        Contact Future Developer, Rohtak
+      </h2>
+      <p class="mt-2 text-base text-[#4B617A]">
+        Call our admission desk, message us on WhatsApp, or visit Sector 34, Suncity, Rohtak for career counselling.
+      </p>
+    </div>
+
+    <div class="mt-10 grid items-start gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+      <!-- NAP + Socials + Lazy Map -->
+      <div class="space-y-6">
+        <div class="rounded-[26px] border border-[#0A3D6E]/20 bg-[#072748] p-6 text-white shadow-md sm:p-8">
+          <h3 class="font-display text-xl font-bold text-[#BAE0FF]">
+            {SITE.name}
+          </h3>
+          <address class="mt-3 not-italic text-base leading-relaxed text-[#D7E6F5]">
+            {SITE.address.full}
+          </address>
+
+          <dl class="mt-6 space-y-4 text-sm">
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-[#AFC9E4]">
+                Admission Helplines
+              </dt>
+              <dd class="mt-1.5 flex flex-wrap gap-2.5">
+                {SITE.phones.map((phone) => (
+                  <a
+                    href={phone.tel}
+                    class="inline-flex min-h-[44px] items-center rounded-full bg-[#1B64AC] px-4 py-2 font-bold text-white transition-colors hover:bg-[#DCEAF7] hover:text-[#072748]"
+                  >
+                    {phone.display}
+                  </a>
+                ))}
+              </dd>
+            </div>
+
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-[#AFC9E4]">
+                Email
+              </dt>
+              <dd class="mt-1">
+                <a
+                  href={`mailto:${SITE.email}`}
+                  class="inline-flex min-h-[44px] items-center font-semibold text-white underline decoration-[#93C5FD] underline-offset-4 hover:text-[#BAE0FF]"
+                >
+                  {SITE.email}
+                </a>
+              </dd>
+            </div>
+
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-[#AFC9E4]">
+                WhatsApp &amp; Socials
+              </dt>
+              <dd class="mt-2 flex flex-wrap gap-2">
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] items-center rounded-full bg-[#DCEAF7] px-4 py-2 font-bold text-[#072748]"
+                >
+                  WhatsApp +91 9254358809
+                </a>
+                <a
+                  href={SITE.socials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-4 py-2 font-semibold text-white hover:border-[#93C5FD] hover:text-[#BAE0FF]"
+                >
+                  Facebook
+                </a>
+                <a
+                  href={SITE.socials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-4 py-2 font-semibold text-white hover:border-[#93C5FD] hover:text-[#BAE0FF]"
+                >
+                  Instagram
+                </a>
+                <a
+                  href={SITE.socials.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-4 py-2 font-semibold text-white hover:border-[#93C5FD] hover:text-[#BAE0FF]"
+                >
+                  YouTube
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Lazy-loaded Google Map -->
+        <div class="overflow-hidden rounded-[26px] border border-[#C8D9EA] bg-white shadow-sm">
+          <div class="flex items-center justify-between border-b border-[#C8D9EA] px-5 py-3">
+            <span class="font-display text-sm font-bold text-[#0D233A]">
+              Campus Location — Sector 34, Suncity, Rohtak
+            </span>
+            <a
+              href={SITE.address.mapDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-bold text-[#0A3D6E] hover:underline"
+            >
+              Open in Maps →
+            </a>
+          </div>
+          <div class="relative aspect-[16/9] w-full bg-[#E7F0F9]" data-lazy-map-wrap>
+            <iframe
+              title="Map showing Future Developer – A School of Competition, Sector 34, Suncity, Rohtak"
+              data-src={SITE.address.mapEmbedUrl}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="h-full w-full border-0"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enquiry Form -->
+      <EnquiryForm
+        variant="compact"
+        formId={`${id}-enquiry-form`}
+        heading="Request Admission Call-Back"
+        description="Submit your details below or click Chat on WhatsApp for quick counselling."
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  const mapIframes = document.querySelectorAll<HTMLIFrameElement>('iframe[data-src]');
+  if (mapIframes.length) {
+    const loadMap = (iframe: HTMLIFrameElement) => {
+      const src = iframe.dataset.src;
+      if (src && !iframe.src) {
+        iframe.src = src;
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              loadMap(entry.target as HTMLIFrameElement);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '250px 0px' }
+      );
+      mapIframes.forEach((el) => obs.observe(el));
+    } else {
+      mapIframes.forEach(loadMap);
+    }
+  }
+</script>

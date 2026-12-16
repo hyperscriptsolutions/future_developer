@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CourseIcon from '../../components/CourseIcon.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import { COURSES, type CourseItem } from '../../data/courses';
+import { SITE, buildWhatsAppUrl } from '../../config/site';
+import { buildBreadcrumbSchema, buildCourseSchema, buildFaqSchema } from '../../utils/seo';
+
+export function getStaticPaths() {
+  return COURSES.map((course) => ({
+    params: { slug: course.slug },
+    props: { course },
+  }));
+}
+
+interface Props {
+  course: CourseItem;
+}
+
+const { course } = Astro.props;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Courses', href: '/courses/' },
+  { label: course.title },
+];
+
+const otherCourses = COURSES.filter((c) => c.slug !== course.slug);
+const waUrl = buildWhatsAppUrl(course.whatsappMessage);
+const schemas = [
+  buildBreadcrumbSchema(crumbs),
+  buildCourseSchema(course),
+  buildFaqSchema(course.faqSubset),
+];
+---
+
+<BaseLayout
+  title={course.seoTitle}
+  description={course.seoDescription}
+  canonicalPath={`/courses/${course.slug}/`}
+  schemas={schemas}
+>
+  <PageHero
+    eyebrow={`${course.classRange} · Session ${SITE.admissionSession}`}
+    title={course.title}
+    description={course.shortDescription}
+    crumbs={crumbs}
+  />
+
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+        <!-- Main Course Details -->
+        <div class="space-y-8">
+          <!-- Exam Facts Box -->
+          <div class="rounded-[30px] border-2 border-[#072748] bg-[#072748] p-6 text-white shadow-[7px_7px_0_#0A3D6E] sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0A3D6E] text-[#DCEAF7]">
+                  <CourseIcon name={course.icon} class="h-6 w-6" />
+                </span>
+                <h2 class="font-display text-2xl font-bold text-white">
+                  Key Exam Facts
+                </h2>
+              </div>
+              <span class="rounded-full bg-[#DCEAF7] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0D233A]">
+                Verify every year
+              </span>
+            </div>
+
+            <dl class="mt-6 grid gap-4 sm:grid-cols-3">
+              {course.examFacts.map((fact) => (
+                <div class="rounded-2xl border border-white/15 bg-[#0D345D] p-4">
+                  <dt class="text-xs font-bold uppercase tracking-wider text-[#DCEAF7]">
+                    {fact.label}
+                  </dt>
+                  <dd class="mt-1.5 text-sm font-medium leading-snug text-white">
+                    {fact.value}
+                  </dd>
+                  {fact.verifyNote && (
+                    <span class="mt-2 inline-block text-[11px] font-semibold text-[#C8D9EA]">
+                      Verify every year with official notification
+                    </span>
+                  )}
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <!-- Program Highlights & Curriculum -->
+          <div class="fd-card space-y-6 p-6 sm:p-8">
+            <div>
+              <h2 class="font-display text-2xl font-bold text-[#0D233A]">
+                How Future Developer Trains {course.shortTitle} Aspirants
+              </h2>
+              <p class="mt-2 text-base leading-relaxed text-[#4B617A]">
+                {course.studyApproach}
+              </p>
+            </div>
+
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div>
+                <h3 class="font-display text-lg font-bold text-[#0A3D6E]">
+                  Program Highlights
+                </h3>
+                <ul class="mt-3 space-y-2.5 text-sm text-[#0D233A]">
+                  {course.highlights.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#0A3D6E]" aria-hidden="true"></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="font-display text-lg font-bold text-[#0A3D6E]">
+                  Core Curriculum Focus
+                </h3>
+                <ul class="mt-3 space-y-2.5 text-sm text-[#0D233A]">
+                  {course.curriculumFocus.map((topic) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#072748]" aria-hidden="true"></span>
+                      <span>{topic}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Fee & Schedule TODO Notice (No invented fees) -->
+            <div class="rounded-2xl border-2 border-[#C8D9EA] bg-[#F4F8FC]/70 p-4 text-sm text-[#0D233A]">
+              <strong class="font-display">Fee Structure &amp; Batch Timings:</strong> Contact our Rohtak campus at{' '}
+              <a href={SITE.phones[0].tel} class="font-bold text-[#0A3D6E] underline">{SITE.phones[0].display}</a> or{' '}
+              <a href={SITE.phones[1].tel} class="font-bold text-[#0A3D6E] underline">{SITE.phones[1].display}</a> for the current {SITE.admissionSession} fee card and scholarship options.
+              {/* TODO: Add verified course fee table if published */}
+            </div>
+
+            <!-- Cross-link to Super-30 -->
+            <div class="flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-[#0A3D6E] p-5 text-white">
+              <div>
+                <p class="font-display text-lg font-bold text-[#DCEAF7]">
+                  Looking for Scholarship &amp; Merit Batch?
+                </p>
+                <p class="text-sm text-white/95">
+                  Check eligibility for our 30-seat Super-30 mentorship program in Rohtak.
+                </p>
+              </div>
+              <a
+                href="/super-30/"
+                class="btn-shine inline-flex min-h-[44px] items-center rounded-full bg-[#DCEAF7] px-5 py-2 text-sm font-bold text-[#0D233A]"
+              >
+                Explore Super-30 →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Enquiry Sidebar -->
+        <aside class="space-y-6">
+          <EnquiryForm
+            variant="compact"
+            columns={1}
+            formId={`course-enquiry-${course.slug}`}
+            heading={`Enquire for ${course.shortTitle}`}
+            description="Request a free career counselling call or book a campus visit in Sector 34, Suncity, Rohtak."
+          />
+
+          <div class="rounded-[30px] border-2 border-[#072748] bg-[#DCEAF7] p-6 text-[#0D233A]">
+            <h2 class="font-display text-lg font-bold">Direct Admission Helpline</h2>
+            <p class="mt-1 text-sm">Speak directly with our Rohtak academic desk:</p>
+            <div class="mt-4 flex flex-col gap-2.5">
+              <a
+                href={SITE.phones[0].tel}
+                class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#072748] px-5 py-2 text-sm font-bold text-white"
+              >
+                Call {SITE.phones[0].display}
+              </a>
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-[#072748] bg-white px-5 py-2 text-sm font-bold text-[#0D233A]"
+              >
+                WhatsApp for {course.shortTitle}
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Course FAQs -->
+  <FaqAccordion
+    id={`faq-${course.slug}`}
+    items={course.faqSubset}
+    heading={`${course.shortTitle} Frequently Asked Questions`}
+    subheading="Quick answers about batch structure, eligibility and preparation at Future Developer, Rohtak."
+  />
+
+  <!-- Internal Links to Other Courses -->
+  <section class="border-t border-[#C8D9EA] bg-[#E7F0F9] py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-2xl font-bold text-[#0D233A]">
+        Explore Other Coaching Programs in Rohtak
+      </h2>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {otherCourses.map((other) => (
+          <a
+            href={`/courses/${other.slug}/`}
+            class="flex min-h-[56px] items-center justify-between rounded-2xl border-2 border-[#072748] bg-white px-4 py-3 text-sm font-bold text-[#0D233A] shadow-[3px_3px_0_#072748] transition-transform hover:-translate-y-0.5 hover:text-[#0A3D6E]"
+          >
+            <span>{other.shortTitle}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

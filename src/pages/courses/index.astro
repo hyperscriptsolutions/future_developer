@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CourseIcon from '../../components/CourseIcon.astro';
+import Super30Band from '../../components/Super30Band.astro';
+import { COURSES } from '../../data/courses';
+import { buildBreadcrumbSchema, buildCourseSchema } from '../../utils/seo';
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Courses' }];
+const title = 'Competitive Exam Courses in Rohtak | Future Developer';
+const description =
+  'Explore coaching in Rohtak for IIT-JEE, NEET UG, Foundation Class 6–10, Sainik School, RMS, JNV, RIMC and NDA Written + SSB.';
+
+const competitiveBenefits = [
+  'Individual study plan built around each student’s interests, strengths and targets',
+  'Concept-first study material so students understand basics instead of cramming',
+  'Develops IQ, logical reasoning, analytical thinking and time management',
+  'Builds discipline, patience, concentration and dynamic interview confidence',
+  'Dedicated career counselling for Govt. sector, medical, engineering & defence tracks',
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/courses/"
+  schemas={[buildBreadcrumbSchema(crumbs), ...COURSES.map(buildCourseSchema)]}
+>
+  <PageHero
+    eyebrow="Competition & School Wing"
+    title="Competitive Exams & Coaching Courses in Rohtak"
+    description="Dedicated counsellors and experienced faculty guide each student with an individualized study plan for national entrance examinations."
+    crumbs={crumbs}
+  />
+
+  <section class="py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {COURSES.map((course) => (
+          <article class="fd-course-card flex flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#072748] text-[#DCEAF7]">
+                  <CourseIcon name={course.icon} class="h-6 w-6" />
+                </span>
+                <span class="rounded-full border border-[#C8D9EA] bg-[#F4F8FC] px-3 py-1 text-xs font-bold text-[#0D233A]">
+                  {course.classRange}
+                </span>
+              </div>
+              <h2 class="mt-5 font-display text-2xl font-bold text-[#0D233A]">
+                {course.title}
+              </h2>
+              <p class="mt-2 text-sm leading-relaxed text-[#4B617A]">
+                {course.shortDescription}
+              </p>
+              <ul class="mt-4 space-y-2 text-sm text-[#0D233A]">
+                {course.bullets.map((b) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#0A3D6E]" aria-hidden="true"></span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-6">
+              <a
+                href={`/courses/${course.slug}/`}
+                class="btn-shine inline-flex min-h-[44px] w-full items-center justify-between rounded-full bg-[#072748] px-5 py-2.5 text-sm font-bold text-[#DCEAF7] hover:bg-[#0A3D6E] hover:text-white"
+              >
+                <span>View {course.shortTitle} Details</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- How We Prepare Aspirants (from existing /competitive-exams/ copy) -->
+      <div class="mt-14 rounded-[30px] border-2 border-[#072748] bg-white p-7 shadow-[7px_7px_0_#072748] sm:p-10">
+        <h2 class="font-display text-2xl font-bold text-[#0D233A] sm:text-3xl">
+          Why Competitive Exam Preparation Matters
+        </h2>
+        <p class="mt-2 max-w-3xl text-base text-[#4B617A]">
+          Our dedicated counsellors evaluate each student’s strengths, weaknesses, opportunities and targets to build a systematic study roadmap without confusion.
+        </p>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+          {competitiveBenefits.map((benefit) => (
+            <li class="flex items-start gap-3 rounded-2xl bg-[#F4F8FC]/70 p-4 text-sm font-medium text-[#0D233A]">
+              <span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#0A3D6E]" aria-hidden="true"></span>
+              <span>{benefit}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Super30Band />
+</BaseLayout>

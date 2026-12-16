@@ -1,0 +1,40 @@
+---
+const items = [
+  'IIT-JEE',
+  'NEET',
+  'Foundation 6–10',
+  'Sainik School',
+  'RIMC',
+  'NDA',
+  'Super-30',
+];
+---
+
+<div class="marquee-wrap overflow-hidden border-y-2 border-[#072748] bg-[#DCEAF7] py-3 text-[#0D233A]" aria-label="Courses offered marquee">
+  <div class="marquee-track font-display text-sm font-bold uppercase tracking-wider sm:text-base">
+    <div class="flex shrink-0 items-center gap-6 pr-6">
+      {items.map((item) => (
+        <span class="inline-flex items-center gap-6 whitespace-nowrap">
+          <span>{item}</span>
+          <span class="text-[#0A3D6E]" aria-hidden="true">★</span>
+        </span>
+      ))}
+    </div>
+    <div class="flex shrink-0 items-center gap-6 pr-6" aria-hidden="true">
+      {items.map((item) => (
+        <span class="inline-flex items-center gap-6 whitespace-nowrap">
+          <span>{item}</span>
+          <span class="text-[#0A3D6E]">★</span>
+        </span>
+      ))}
+    </div>
+    <div class="flex shrink-0 items-center gap-6 pr-6" aria-hidden="true">
+      {items.map((item) => (
+        <span class="inline-flex items-center gap-6 whitespace-nowrap">
+          <span>{item}</span>
+          <span class="text-[#0A3D6E]">★</span>
+        </span>
+      ))}
+    </div>
+  </div>
+</div>

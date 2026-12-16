@@ -1,0 +1,116 @@
+---
+import { PLACEHOLDER_REVIEWS } from '../data/reviews';
+---
+
+<section id="reviews" class="bg-white py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+      <div class="max-w-2xl">
+        <p class="inline-flex items-center gap-2 rounded-full border border-[#C8D9EA] bg-[#E7F0F9] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0A3D6E]">
+          TODO: Placeholder Reviews — Replace Before Launch
+        </p>
+        <h2 class="mt-3 font-display text-3xl font-bold text-[#0D233A] sm:text-4xl">
+          What Parents &amp; Students Say
+        </h2>
+        <p class="mt-2 text-sm text-[#4B617A]">
+          Sample review layout below. Replace marked entries with verified parent and student reviews before going live.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="reviews-prev"
+          aria-label="Previous reviews"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#C8D9EA] bg-[#F4F8FC] text-[#0D233A] transition-colors hover:bg-[#0A3D6E] hover:text-white"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          id="reviews-next"
+          aria-label="Next reviews"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#C8D9EA] bg-[#F4F8FC] text-[#0D233A] transition-colors hover:bg-[#0A3D6E] hover:text-white"
+        >
+          →
+        </button>
+      </div>
+    </div>
+
+    <!-- 2 per view on desktop, 1 per view on mobile -->
+    <div
+      id="reviews-viewport"
+      class="mt-8 overflow-hidden"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Reviews slider"
+    >
+      <div
+        id="reviews-track"
+        class="flex transition-transform duration-500 ease-out"
+      >
+        {PLACEHOLDER_REVIEWS.map((review) => (
+          <div class="w-full shrink-0 px-0 md:w-1/2 md:px-3">
+            <article class="flex h-full flex-col justify-between rounded-[24px] border border-[#C8D9EA] bg-[#F4F8FC] p-6 shadow-sm sm:p-7">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="rounded-full bg-[#E7F0F9] px-3 py-1 text-xs font-bold text-[#0A3D6E]">
+                    {review.courseTag}
+                  </span>
+                  <span class="rounded-full border border-[#C8D9EA] bg-white px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#4B617A]">
+                    TODO Placeholder
+                  </span>
+                </div>
+                <blockquote class="mt-4 text-base leading-relaxed text-[#0D233A]">
+                  “{review.quote}”
+                </blockquote>
+              </div>
+
+              <div class="mt-6 border-t border-[#C8D9EA] pt-4">
+                <p class="font-display text-base font-bold text-[#0D233A]">
+                  {review.reviewerName}
+                </p>
+                <p class="text-xs text-[#4B617A]">
+                  {review.role}
+                </p>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const viewport = document.getElementById('reviews-viewport');
+  const track = document.getElementById('reviews-track');
+  const prevBtn = document.getElementById('reviews-prev');
+  const nextBtn = document.getElementById('reviews-next');
+
+  if (viewport && track && prevBtn && nextBtn) {
+    const total = track.children.length;
+    let index = 0;
+
+    const getPerView = () => (window.innerWidth >= 768 ? 2 : 1);
+
+    const update = () => {
+      const perView = getPerView();
+      const maxIdx = Math.max(0, total - perView);
+      if (index > maxIdx) index = 0;
+      if (index < 0) index = maxIdx;
+      const pct = (index * 100) / perView;
+      track.style.transform = `translateX(-${pct}%)`;
+    };
+
+    prevBtn.addEventListener('click', () => {
+      index -= 1;
+      update();
+    });
+    nextBtn.addEventListener('click', () => {
+      index += 1;
+      update();
+    });
+    window.addEventListener('resize', update, { passive: true });
+  }
+</script>
