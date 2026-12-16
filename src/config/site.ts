@@ -87,8 +87,8 @@ export const SITE = {
     { label: 'Our Mission', href: '/about/mission/' },
     { label: "Director's Message", href: '/about/directors-message/' },
     { label: "Principal's Message", href: '/about/principal-message/' },
-    { label: 'Registration for Super-30', href: '/super-30/' },
-    { label: 'RTSE Result Ceremony 2019', href: '/gallery/rtse-result-ceremony-2019/' },
+    { label: 'Super-30 Batch', href: '/super-30/' },
+    { label: 'RTSE 2019 Gallery', href: '/gallery/rtse-result-ceremony-2019/' },
   ],
 } as const;
 
