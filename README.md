@@ -66,6 +66,12 @@ All legacy WordPress URLs (`/about-us-2/`, `/our-vision/`, `/our-mission/`, `/di
 
 ---
 
+### Option C: Deploy on Node.js Hosting (Hostinger / Render / Railway)
+1. Build command: `npm run build`
+2. Start command / Entry file: `npm start` or `index.js` (included zero-dependency server that serves `dist/` with 301 legacy redirects and caching headers). If deploying as a pure Static Site instead, clear the Entry File field and publish `dist/`.
+
+---
+
 ## How to Replace Images & Optimize Assets
 
 ### Hero & Gallery Image Inventory

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "start": "node index.js",
     "preview": "astro preview",
     "check": "astro check",
     "optimize:images": "node scripts/optimize-images.mjs"
