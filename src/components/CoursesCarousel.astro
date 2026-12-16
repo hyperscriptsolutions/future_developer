@@ -3,7 +3,7 @@ import { COURSES } from '../data/courses';
 import CourseIcon from './CourseIcon.astro';
 ---
 
-<section id="courses" class="py-16 sm:py-20">
+<section id="courses" class="relative z-30 py-16 sm:py-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
       <div class="max-w-3xl">
@@ -22,69 +22,127 @@ import CourseIcon from './CourseIcon.astro';
     </div>
 
     <!-- Horizontal scroll-snap cards with Left / Right arrows beside content -->
-    <div class="relative mt-9">
+    <div id="courses-stage" class="relative mt-9">
       <button
         type="button"
         id="courses-prev"
         aria-label="Scroll courses left"
-        class="absolute left-1 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#C8D9EA] bg-white text-[#0D233A] shadow-md transition-colors hover:bg-[#0A3D6E] hover:text-white lg:-left-5"
+        class="absolute -left-2.5 top-1/2 z-20 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#C8D9EA] bg-white text-[#0D233A] shadow-md transition-colors hover:bg-[#0A3D6E] hover:text-white sm:left-1 sm:h-11 sm:w-11 lg:-left-5"
       >
         ←
       </button>
 
       <div
         id="courses-track"
-        class="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto px-1 pb-4 pt-2"
+        class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-3 pb-4 pt-2 sm:gap-6 sm:px-1"
         tabindex="0"
         aria-label="Courses carousel"
       >
         {COURSES.map((course) => (
-          <article class="fd-course-card flex w-[86vw] max-w-[356px] shrink-0 snap-start flex-col justify-between p-6 sm:w-[340px]">
-            <div>
-              <div class="flex items-center justify-between gap-3">
-                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E7F0F9] text-[#0A3D6E]">
-                  <CourseIcon name={course.icon} class="h-6 w-6" />
-                </span>
-                <span class="rounded-full border border-[#C8D9EA] bg-[#F4F8FC] px-3 py-1 text-xs font-bold text-[#0A3D6E]">
-                  {course.classRange}
-                </span>
+          <article
+            class="fd-course-card group relative flex w-[calc(100vw-4rem)] max-w-[330px] shrink-0 snap-start cursor-pointer flex-col p-6 sm:w-[340px] sm:max-w-[356px]"
+            data-course-card={course.slug}
+            tabindex="0"
+            aria-label={`${course.title} — hover or click for details`}
+          >
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E7F0F9] text-[#0A3D6E]">
+                <CourseIcon name={course.icon} class="h-6 w-6" />
+              </span>
+              <span class="rounded-full border border-[#C8D9EA] bg-[#F4F8FC] px-3 py-1 text-xs font-bold text-[#0A3D6E]">
+                {course.classRange}
+              </span>
+            </div>
+
+            <h2 class="mt-5 font-display text-xl font-bold text-[#0D233A] sm:text-2xl">
+              {course.title}
+            </h2>
+            <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-[#4B617A]">
+              {course.shortDescription}
+            </p>
+
+            <a href={`/courses/${course.slug}/`} class="sr-only">
+              Explore {course.shortTitle}
+            </a>
+
+            <!-- Full card content cloned into popup on hover / tap -->
+            <template data-course-template={course.slug}>
+              <div class="flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E7F0F9] text-[#0A3D6E]">
+                      <CourseIcon name={course.icon} class="h-6 w-6" />
+                    </span>
+                    <div class="flex items-center gap-2">
+                      <span class="rounded-full border border-[#C8D9EA] bg-[#F4F8FC] px-3 py-1 text-xs font-bold text-[#0A3D6E]">
+                        {course.classRange}
+                      </span>
+                      <button
+                        type="button"
+                        data-popup-close
+                        aria-label="Close course details"
+                        class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#C8D9EA] bg-[#F4F8FC] text-sm font-bold text-[#0D233A] hover:bg-[#0A3D6E] hover:text-white sm:hidden"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+
+                  <h3 class="mt-5 font-display text-xl font-bold text-[#0D233A] sm:text-2xl">
+                    {course.title}
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-[#4B617A]">
+                    {course.shortDescription}
+                  </p>
+
+                  <ul class="mt-4 space-y-2 text-sm text-[#0D233A]">
+                    {course.bullets.map((bullet) => (
+                      <li class="flex items-start gap-2">
+                        <span class="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full bg-[#1B64AC]" aria-hidden="true"></span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="mt-6 pt-2">
+                  <a
+                    href={`/courses/${course.slug}/`}
+                    class="btn-shine inline-flex min-h-[44px] w-full items-center justify-between rounded-full bg-[#0A3D6E] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#072748]"
+                  >
+                    <span>Explore {course.shortTitle}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
               </div>
-
-              <h2 class="mt-5 font-display text-xl font-bold text-[#0D233A] sm:text-2xl">
-                {course.title}
-              </h2>
-              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-[#4B617A]">
-                {course.shortDescription}
-              </p>
-
-              <ul class="mt-4 space-y-2 text-sm text-[#0D233A]">
-                {course.bullets.map((bullet) => (
-                  <li class="flex items-start gap-2">
-                    <span class="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full bg-[#1B64AC]" aria-hidden="true"></span>
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div class="mt-6 pt-2">
-              <a
-                href={`/courses/${course.slug}/`}
-                class="btn-shine inline-flex min-h-[44px] w-full items-center justify-between rounded-full bg-[#0A3D6E] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#072748]"
-              >
-                <span>Explore {course.shortTitle}</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
+            </template>
           </article>
         ))}
+      </div>
+
+      <!-- Mobile tap backdrop (hidden on sm+) -->
+      <div
+        id="course-popup-backdrop"
+        class="fixed inset-0 z-40 hidden bg-[#072748]/55 backdrop-blur-[2px] sm:hidden"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Hover (desktop) / Tap (mobile) Expanded Popup Overlay -->
+      <div
+        id="course-popup"
+        role="dialog"
+        aria-modal="false"
+        aria-label="Course details"
+        class="pointer-events-none fixed left-1/2 top-[46%] z-50 hidden max-h-[calc(100dvh-130px)] w-[calc(100vw-2rem)] max-w-[360px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[26px] border-2 border-[#0A3D6E] bg-white p-5 opacity-0 shadow-[0_24px_54px_-12px_rgba(7,39,72,0.38)] transition-[opacity,transform] duration-200 ease-out scale-95 sm:absolute sm:left-auto sm:top-auto sm:z-40 sm:max-h-none sm:w-[356px] sm:translate-x-0 sm:translate-y-0 sm:overflow-visible sm:p-6 sm:origin-top"
+      >
+        <div id="course-popup-body"></div>
       </div>
 
       <button
         type="button"
         id="courses-next"
         aria-label="Scroll courses right"
-        class="absolute right-1 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#C8D9EA] bg-white text-[#0D233A] shadow-md transition-colors hover:bg-[#0A3D6E] hover:text-white lg:-right-5"
+        class="absolute -right-2.5 top-1/2 z-20 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#C8D9EA] bg-white text-[#0D233A] shadow-md transition-colors hover:bg-[#0A3D6E] hover:text-white sm:right-1 sm:h-11 sm:w-11 lg:-right-5"
       >
         →
       </button>
@@ -94,15 +152,131 @@ import CourseIcon from './CourseIcon.astro';
 
 <script>
   const track = document.getElementById('courses-track');
+  const stage = document.getElementById('courses-stage');
   const prevBtn = document.getElementById('courses-prev');
   const nextBtn = document.getElementById('courses-next');
+  const popup = document.getElementById('course-popup');
+  const popupBackdrop = document.getElementById('course-popup-backdrop');
+  const popupBody = document.getElementById('course-popup-body');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-course-card]'));
+
+  let activeCard: HTMLElement | null = null;
+  let closeTimer: number | null = null;
+
+  const isDesktop = () => window.innerWidth >= 640;
+
+  const clearCloseTimer = () => {
+    if (closeTimer !== null) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+  };
+
+  const closePopup = () => {
+    clearCloseTimer();
+    if (!popup) return;
+    popup.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto');
+    popup.classList.add('opacity-0', 'scale-95', 'pointer-events-none', 'hidden');
+    popupBackdrop?.classList.add('hidden');
+    activeCard = null;
+  };
+
+  const scheduleClose = () => {
+    if (!isDesktop()) return;
+    clearCloseTimer();
+    closeTimer = window.setTimeout(closePopup, 90);
+  };
+
+  const openPopup = (card: HTMLElement) => {
+    if (!popup || !popupBody || !stage) return;
+    clearCloseTimer();
+
+    const slug = card.getAttribute('data-course-card');
+    if (!slug) return;
+    const tpl = card.querySelector<HTMLTemplateElement>(`template[data-course-template="${slug}"]`);
+    if (!tpl) return;
+
+    if (activeCard !== card) {
+      popupBody.replaceChildren(tpl.content.cloneNode(true));
+      const closeBtn = popupBody.querySelector<HTMLElement>('[data-popup-close]');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closePopup();
+        });
+      }
+    }
+
+    activeCard = card;
+
+    if (isDesktop()) {
+      const stageRect = stage.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      const popupWidth = Math.min(356, Math.max(stageRect.width - 8, 280));
+      const left = Math.max(0, Math.min(cardRect.left - stageRect.left, stageRect.width - popupWidth));
+      const top = Math.max(-8, cardRect.top - stageRect.top - 8);
+      popup.style.left = `${left}px`;
+      popup.style.top = `${top}px`;
+      popupBackdrop?.classList.add('hidden');
+    } else {
+      popup.style.left = '';
+      popup.style.top = '';
+      popupBackdrop?.classList.remove('hidden');
+    }
+
+    popup.classList.remove('hidden');
+
+    requestAnimationFrame(() => {
+      popup.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+      popup.classList.add('opacity-100', 'scale-100', 'pointer-events-auto');
+    });
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener('mouseenter', () => {
+      if (isDesktop()) openPopup(card);
+    });
+    card.addEventListener('mouseleave', scheduleClose);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openPopup(card);
+      }
+    });
+    card.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('a')) return;
+      openPopup(card);
+    });
+  });
+
+  if (popup) {
+    popup.addEventListener('mouseenter', clearCloseTimer);
+    popup.addEventListener('mouseleave', scheduleClose);
+  }
+  popupBackdrop?.addEventListener('click', closePopup);
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Node | null;
+    if (!target || !activeCard || !popup) return;
+    if (!popup.contains(target) && !activeCard.contains(target)) {
+      closePopup();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePopup();
+  });
 
   if (track && prevBtn && nextBtn) {
     const step = 364;
+    track.addEventListener('scroll', closePopup, { passive: true });
     prevBtn.addEventListener('click', () => {
+      closePopup();
       track.scrollBy({ left: -step, behavior: 'smooth' });
     });
     nextBtn.addEventListener('click', () => {
+      closePopup();
       track.scrollBy({ left: step, behavior: 'smooth' });
     });
   }
